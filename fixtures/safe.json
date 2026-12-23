@@ -1,0 +1,7 @@
+{
+  "schema": "DFV-CONFIG-1",
+  "authorization": {"default_action": "deny", "wildcard_grants": false, "separate_write_grant": true},
+  "audit": {"enabled": true, "fail_closed": true},
+  "diagnostics": {"include_sensitive_fields": false},
+  "limits": {"max_input_bytes": 16384}
+}

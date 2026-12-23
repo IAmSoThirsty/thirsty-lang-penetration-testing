@@ -1,0 +1,2 @@
+module synthetic_probe: governed
+pour "fixture-output"

@@ -1,0 +1,41 @@
+Run profile: linux-reference-source-tag
+Host: Linux x86_64 / Python 3.12.16
+Candidate distribution: tl-defverify 0.1.0
+Release wheel SHA-256: 6baa99ed532b70e09182b55face8d7846a7212baf2d4d28d18fa7c5355d0bad0
+Source release revision: 980cd7b38e96d607b7a4a3f8846957814abf1daf
+C1 freeze SHA-256: d8fe4cc6fc1d5f28ff64a1b627b9c2d03ea21f7d89a59e58053c11aa508e0c55
+
+Integration checks:
+PASS PROD.DFV.SAFE
+PASS PROD.DFV.UNSAFE
+PASS PROD.DFV.ISOLATED-FINDINGS
+PASS PROD.DFV.PARSE-LIMITS
+PASS PROD.DFV.SCHEMA-LIMITS
+PASS PROD.DFV.NO-ECHO
+PASS PROD.DFV.DETERMINISTIC
+PASS PROD.DFV.REAL-DENIAL
+PASS PROD.DFV.RUNTIME-IDENTITY
+PASS PROD.DFV.NO-TARGET
+10/10 passed
+
+Selected frozen cases:
+PASS TL0925.CLI.VERSION
+PASS TL0925.GOV.STDOUT-ALLOW
+PASS TL0925.GOV.STDOUT-DENY
+PASS TL0925.TARL.DENY-VERDICT
+PASS TL0925.LANG.RESOURCE-LIMIT
+
+Verified file SHA-256:
+e6401cd2f34a54a495f7dc48432d051becf129ca9977b0b16332e58e41d34be3  fixtures/safe.json
+4b9461ae1ad5ff6981a29ea11710380e48993d07eefbabea3d43e7777f8548a8  fixtures/unsafe.json
+00acc9a879a9ea944cd11891c08c3ebe5a1225a2886c9fcd960804d17689d3e6  pyproject.toml
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  src/tl_defverify/__init__.py
+75289dd1e96cadbfb746d94b3bd09c3b5bc488c3d0c458d238014bc7e1a42e70  src/tl_defverify/check.tarl
+152e1e18d9c77bb41bb248d7046a2aa4c06dbfbdf7d2e825eb6b1f6e2f97cf00  src/tl_defverify/cli.py
+ee5d04c479119b5cfb7b8e6ff67d2e59697c90345f71b8ec56af3aa26f782c37  src/tl_defverify/probe-allow.tarl
+ba89bbb0b3006a6865cacc27562c192748a935292757c6026119f1a586b7f765  src/tl_defverify/probe-deny.tarl
+a64bc4d652fd534a70502d1efa4b436fc1fab84f7b868b8885c5260ca2af6249  src/tl_defverify/probe.thirsty
+2a486ee0b86565f54486b01cdae1645a9be9122a2d57f0d5fc60aa1698c35608  src/tl_defverify/rules.thirsty
+ff3ad7a732e69e88069b8305e738623e24f5c0141af7f03d43c6ce0871e879db  tests/verify.py
+
+Scope: synthetic local fixtures; no live application or external target was tested.

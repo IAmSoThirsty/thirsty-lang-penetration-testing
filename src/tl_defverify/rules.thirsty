@@ -1,0 +1,16 @@
+module defensive_checks: governed
+import "thirst::json" as json
+
+glass check(config) {
+    return {
+        "DFV-001": config.authorization.default_action == "deny",
+        "DFV-002": not config.authorization.wildcard_grants,
+        "DFV-003": config.authorization.separate_write_grant,
+        "DFV-004": config.audit.enabled and config.audit.fail_closed,
+        "DFV-005": not config.diagnostics.include_sensitive_fields,
+        "DFV-006": config.limits.max_input_bytes <= 16384
+    }
+}
+drink mut wire: String
+sip wire
+pour json.stringify(check(json.parse(wire)))

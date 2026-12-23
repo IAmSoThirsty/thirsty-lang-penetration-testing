@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tl-defverify"
+version = "0.1.0"
+description = "Offline defensive configuration verification on Thirsty-Lang 0.9.25"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {file = "LICENSE"}
+dependencies = ["thirsty-lang==0.9.25"]
+
+[project.scripts]
+tl-defverify = "tl_defverify.cli:main"
+
+[tool.setuptools.package-data]
+tl_defverify = ["*.thirsty", "*.tarl"]

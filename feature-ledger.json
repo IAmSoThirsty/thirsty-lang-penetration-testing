@@ -1,0 +1,475 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-DEFVERIFY-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-penetration-testing",
+    "owner": "Thirsty",
+    "title": "Static configuration and least-privilege checks",
+    "contract": "Native rules evaluate six explicit defensive controls.",
+    "source_refs": [
+      {
+        "kind": "scope_decision",
+        "ref": "Wave B / repo #10 defensive replacement",
+        "locator": "contracts/verification.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DFV.SAFE",
+        "expected": "All six safe controls pass.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DFV.UNSAFE",
+        "expected": "All six unsafe controls fail.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DFV.ISOLATED-FINDINGS",
+        "expected": "Each individual unsafe setting maps to its own control.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DEFVERIFY-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-penetration-testing",
+    "owner": "Thirsty",
+    "title": "Bounded fixture and input schema",
+    "contract": "Invalid JSON or metadata returns an error before guest execution.",
+    "source_refs": [
+      {
+        "kind": "scope_decision",
+        "ref": "Wave B / repo #10 defensive replacement",
+        "locator": "contracts/verification.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DFV.PARSE-LIMITS",
+        "expected": "Invalid JSON, duplicate keys and oversized input are refused.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DFV.SCHEMA-LIMITS",
+        "expected": "Unrecognized or ill-typed settings are refused.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DEFVERIFY-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-penetration-testing",
+    "owner": "Thirsty",
+    "title": "Synthetic runtime denial",
+    "contract": "Paired runs confirm an allow only emits the known marker and TARL denial prevents it.",
+    "source_refs": [
+      {
+        "kind": "scope_decision",
+        "ref": "Wave B / repo #10 defensive replacement",
+        "locator": "contracts/verification.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DFV.REAL-DENIAL",
+        "expected": "The positive and negative policies produce distinct results; a wrongly permissive second policy cannot pass.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DFV.RUNTIME-IDENTITY",
+        "expected": "Missing or mismatched runtime fails closed.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DFV.NO-TARGET",
+        "expected": "No target or plugin interface is accepted.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DEFVERIFY-0004",
+    "repository": "IAmSoThirsty/thirsty-lang-penetration-testing",
+    "owner": "Thirsty",
+    "title": "Local reporting and remediation",
+    "contract": "Publish a local deterministic report with remediation, not raw input values.",
+    "source_refs": [
+      {
+        "kind": "scope_decision",
+        "ref": "Wave B / repo #10 defensive replacement",
+        "locator": "contracts/verification.md"
+      },
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DFV.UNSAFE",
+        "expected": "Unsafe findings include fixed remediation.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DFV.NO-ECHO",
+        "expected": "Input is not echoed in errors.",
+        "mode": "real-host"
+      },
+      {
+        "case_id": "PROD.DFV.DETERMINISTIC",
+        "expected": "Receipt is deterministic and hashes match.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-reference-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-reference-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      },
+      {
+        "profile": "linux-clean-install",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/installed-wheel-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt",
+      "evidence/installed-wheel-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DEFVERIFY-0005",
+    "repository": "IAmSoThirsty/thirsty-lang-penetration-testing",
+    "owner": "Thirsty",
+    "title": "Vulnerability scanning",
+    "contract": "Excluded by the approved offline defensive scope; no legacy executable capability is reproduced or claimed.",
+    "source_refs": [
+      {
+        "kind": "scope_decision",
+        "ref": "Wave B / repo #10 defensive replacement",
+        "locator": "contracts/verification.md"
+      },
+      {
+        "kind": "docs",
+        "ref": "dc844c4836e6aca6eb540116ae3d6a294885899d",
+        "locator": "README.md#features"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DFV.OUT-OF-SCOPE",
+        "expected": "No claim of legacy parity; this capability is not implemented.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "defensive-scope",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DEFVERIFY-0006",
+    "repository": "IAmSoThirsty/thirsty-lang-penetration-testing",
+    "owner": "Thirsty",
+    "title": "Port scanning",
+    "contract": "Excluded by the approved offline defensive scope; no legacy executable capability is reproduced or claimed.",
+    "source_refs": [
+      {
+        "kind": "scope_decision",
+        "ref": "Wave B / repo #10 defensive replacement",
+        "locator": "contracts/verification.md"
+      },
+      {
+        "kind": "docs",
+        "ref": "dc844c4836e6aca6eb540116ae3d6a294885899d",
+        "locator": "README.md#features"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DFV.OUT-OF-SCOPE",
+        "expected": "No claim of legacy parity; this capability is not implemented.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "defensive-scope",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DEFVERIFY-0007",
+    "repository": "IAmSoThirsty/thirsty-lang-penetration-testing",
+    "owner": "Thirsty",
+    "title": "SQL injection testing",
+    "contract": "Excluded by the approved offline defensive scope; no legacy executable capability is reproduced or claimed.",
+    "source_refs": [
+      {
+        "kind": "scope_decision",
+        "ref": "Wave B / repo #10 defensive replacement",
+        "locator": "contracts/verification.md"
+      },
+      {
+        "kind": "docs",
+        "ref": "dc844c4836e6aca6eb540116ae3d6a294885899d",
+        "locator": "README.md#features"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DFV.OUT-OF-SCOPE",
+        "expected": "No claim of legacy parity; this capability is not implemented.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "defensive-scope",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DEFVERIFY-0008",
+    "repository": "IAmSoThirsty/thirsty-lang-penetration-testing",
+    "owner": "Thirsty",
+    "title": "XSS detection",
+    "contract": "Excluded by the approved offline defensive scope; no legacy executable capability is reproduced or claimed.",
+    "source_refs": [
+      {
+        "kind": "scope_decision",
+        "ref": "Wave B / repo #10 defensive replacement",
+        "locator": "contracts/verification.md"
+      },
+      {
+        "kind": "docs",
+        "ref": "dc844c4836e6aca6eb540116ae3d6a294885899d",
+        "locator": "README.md#features"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DFV.OUT-OF-SCOPE",
+        "expected": "No claim of legacy parity; this capability is not implemented.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "defensive-scope",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DEFVERIFY-0009",
+    "repository": "IAmSoThirsty/thirsty-lang-penetration-testing",
+    "owner": "Thirsty",
+    "title": "Network sniffing",
+    "contract": "Excluded by the approved offline defensive scope; no legacy executable capability is reproduced or claimed.",
+    "source_refs": [
+      {
+        "kind": "scope_decision",
+        "ref": "Wave B / repo #10 defensive replacement",
+        "locator": "contracts/verification.md"
+      },
+      {
+        "kind": "docs",
+        "ref": "dc844c4836e6aca6eb540116ae3d6a294885899d",
+        "locator": "README.md#features"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DFV.OUT-OF-SCOPE",
+        "expected": "No claim of legacy parity; this capability is not implemented.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "defensive-scope",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-DEFVERIFY-0010",
+    "repository": "IAmSoThirsty/thirsty-lang-penetration-testing",
+    "owner": "Thirsty",
+    "title": "Exploit database",
+    "contract": "Excluded by the approved offline defensive scope; no legacy executable capability is reproduced or claimed.",
+    "source_refs": [
+      {
+        "kind": "scope_decision",
+        "ref": "Wave B / repo #10 defensive replacement",
+        "locator": "contracts/verification.md"
+      },
+      {
+        "kind": "docs",
+        "ref": "dc844c4836e6aca6eb540116ae3d6a294885899d",
+        "locator": "README.md#features"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.DFV.OUT-OF-SCOPE",
+        "expected": "No claim of legacy parity; this capability is not implemented.",
+        "mode": "real-host"
+      }
+    ],
+    "status": "BLOCKED",
+    "platform_gates": [
+      {
+        "profile": "defensive-scope",
+        "required": true,
+        "result": "BLOCKED"
+      }
+    ],
+    "evidence_refs": [],
+    "retirement": null
+  }
+]
